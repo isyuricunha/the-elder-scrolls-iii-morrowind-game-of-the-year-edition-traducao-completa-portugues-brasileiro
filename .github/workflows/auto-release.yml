@@ -211,12 +211,12 @@ jobs:
           echo "EOF" >> "$GITHUB_OUTPUT"
 
       - name: Upload to NexusMods
-        uses: Nexus-Mods/upload-action@v1.0.0-beta.4
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
         with:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
-          file_group_id: ${{ vars.NEXUSMODS_FILE_GROUP_ID }}
+          file_id: ${{ vars.NEXUSMODS_FILE_GROUP_ID }}
           filename: ${{ steps.find_zip.outputs.zip_path }}
           version: ${{ steps.set_tag.outputs.version_number }}
-          file_category: main
+          category: main
           display_name: "PTBR"
           description: ${{ steps.changelog.outputs.body }}
